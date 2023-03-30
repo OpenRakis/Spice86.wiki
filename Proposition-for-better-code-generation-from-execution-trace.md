@@ -293,6 +293,7 @@ class CfgBlock : CfgNode {
   List<CfgNode> Nodes {get;}
   // redefine Predecessors property to use the first item of Nodes predecessors and Successors the last item Successors
 }
+```
 
 How to convert the graph of CfgNode to a graph of CfgBlock
  - Maintain a Dictionary<CfgNode, CfgBlock> (called encountered) to know what has been generated
