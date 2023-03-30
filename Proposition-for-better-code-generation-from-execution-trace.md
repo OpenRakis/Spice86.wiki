@@ -145,6 +145,164 @@ When we load from disk:
  - We fill encounteredInstructionsForAddress so that recording can work as before
  - We set root and currentInstruction as it is in disk
  - Nothing else is needed. If CPU modifies code it will be detected at execution time when trying to attach the new instruction to the graph.
-
 ## Code generation from the CFG
 Code generation would happen when data dump occurs. There are several steps to go from the CFG to actual C# files
+
+Emulator outputs a very crude CFG that is not very useable as is for code generation.
+We need to transform it in several stages to be able to output useable C#:
+ - Give meaning to the bytes and have a graph of nodes with a meaning instead of bytes nodes.
+ - Make links between nodes bidirectional so we know what is the predecessor
+ - Group together instructions from self modifying code that are at the same address and that can be expressed as one instead of n instructions. Think about MOV AX, 1234 with the 1234 part beeing modified
+ - Insert new nodes in the graph that are not instructions to handle self modifying code
+ - Group instructions in blocks
+ - Split the graph into functions
+ - Generate C# from each function graph
+
+### Convert the emulator graph to CFG node graph
+
+The graph of RawInstruction is good for the emulation phase because it allows to register code flow with minimal performance impact.
+But it is too crude to be able to use it for the next steps.
+
+Let's convert it to higher level structure:
+```
+class CfgNode {
+  SegmentedAddress address;
+  List<CfgNode> Predecessors {get;set;};
+  List<CfgNode> Successors {get;set;};
+  // Equals and HashCode to use the address
+}
+
+class Root: CfgNode {
+}
+
+class Instruction : CfgNode {
+  List<Field<?>> FieldsInOrder {get;}
+  Field<byte[]> prefixes
+  // includes subopcode
+  Field<byte[]> opcode
+  // get what allows to uniquely identify the instruction among other at the same address. usually all the fields except in some cases when they are modified (example imm value or disp), in this case instead of bytes there will be nulls
+  abstract Discriminator Discriminator {get;}
+  // Equals and HashCode to use the discriminator and super methods
+}
+
+class InstructionWithModRM : Instruction {
+  Field<byte> modRm
+  Field<byte> sib
+  Field<byte[]> disp
+}
+
+class InstructionWithModRMAndImmValue: InstructionWithModRM  {
+  Field<byte[]> immValue
+}
+
+class AddReg8Imm8WithModRm: InstructionWithModRMAndImmValue{
+}
+
+class Field<T> {
+  int indexInInstruction;
+  int length;
+  SegmentedAddress SegmentedAddress {get;};
+
+  T value;
+  // differs to value for fields which do not represent something that changes CPU logic.
+  // opcode would have value and valueForDiscriminator with the same value.
+  // 1234 in MOV AX, 1234 would be a field<ushort> with 0x1234 as value and [null, null] in valueForDiscriminator
+  byte[] valueForDiscriminator;
+  // When true value is to be used, when false get the value from memory instead
+  bool UseValue {get;set;}
+}
+
+class Discriminator {
+  byte?[] DiscriminatorValue {get;}
+  // Implement Hascode and Equals with the DiscriminatorValue
+}
+
+```
+
+Code will need to parse each RawInstruction, determine prefixes, opcode and other bytes, and convert it to its proper instance.
+
+Conversion would happen as follow:
+ - Graph of RawInstruction is browsed for each ControlFlowRecorder.
+ - Each RawInstruction is converted to an Instruction without filling its successors.
+ - The converted RawInstruction is put into a Dictionary<RawInstruction, Instruction>
+ - The graph browsing is finite because we don't process instructions twice.
+ - When all nodes of the raw graph has been processed, the Dictionary is read entry by entry and each successor of RawInstruction is retrieved as Instruction and added to the list of successor of the Instruction for the entry.
+ - Instanciate a Root CfgNode for each ControlFlowRecorder and attach the successors of the RawInstruction root to those roots
+
+Output: A list of Root nodes representing the entry point or various harware handlers
+
+### Make bidirectional links
+Until now we have only been having forward links so it's not easy to know from where an instruction was called. We need to add this information now.
+
+Algorithm is quite simple: browse each root and for each node get all the successors:
+ - Add the node to the Set of nodes already encountered
+ - Add the node to each successor predecessors
+
+### Group instructions from self modifying code
+This step is what will allow code that stores values in instructions to get more performances or shorter listing to look not too bad.
+
+In case the original code was doing so, it would replace 1234 in MOV AX, 1234 with 1235 for example.
+
+We want to say that this is not to be used as an immediate value but as the value in the memory address, something the CPU cannot do but we can (we are in C# :) )
+
+For each instruction with more than 1 successor:
+ - Build a Dictionary<SegmentedAddress, Dictionary<Discriminator, List<Instruction>>> called successorsPerAddressAndDiscriminator from the successors. Each time there is more than one item in the value list, it means there was code modification at execution time. 
+ - The purpose is to process cases where the List<Instruction> in the dictionary is more than 1 in lenght, it means there are instructions that differ only by immediate values which is something we don't need in C#.
+ - For each of such List we need to reduce it to size 1:
+   - Take the first Instruction, this is the one that is getting kept. Let's call it firstInstruction. Other should disappear from the graph
+   - Browse FieldsInOrder field of the Instruction. For each Field check whether all the instructions in the list have the same value. If so UseValue = true, otherwise UseValue = false
+   - Now the first instruction has been enriched with others fields. We also need to group successors and predecessors.
+   - Add all the successors of all the instructions in the list to a Set to deduplicate this. Convert the Set to a List, this is the list of successors for this instruction.
+   - Do the same for the predecessors.
+   - For each Instruction in the list, browse the predecessors, and replace the Instruction in the successors of the predecessor with firstInstruction
+
+After this step, we should have a saner graph ready for next step.
+
+### Convert self modifying code selectors to actual nodes in the graph
+We need to insert new nodes that represent the switch to do when a successor of an instruction is modified and we need to decide which path to take
+
+```C#
+// This is not an actual instruction, it's just a node to represent that we select between several instuctions
+SelfModifiedCodeNode : CfgNode {
+}
+```
+
+Here is what to do:
+ - For each instruction (call it parent), build a Dictionary<SegmentedAddress, Dictionary<Discriminator, Instruction>> for the successors.
+ - If a Dictionary<Discriminator, Instruction> has more than one value, it means those instructions need to be replaced with a SelfModifiedCodeNode:
+ - Create the SelfModifiedCodeNode:
+  - The address of the node is the common address for all those discriminators
+  - The successors is the list of Instruction values for the Dictionary at this address
+  - The predecessor is the Instruction beeing processed (parent)
+  - add it to the parent successors list
+  - Remove the Instructions that have been added to the SelfModifiedCodeNode as successors from parent successors list
+  - Check each predecessor of the added Instructions. If they have all the instructions that are in the new SelfModifiedCodeNode successors, replace them with the new node and add the predecessor to the predecessors of this SelfModifiedCodeNode
+
+### Blocks
+Blocks are groups of nodes that are linear (IE no more than one predecessor except for the entry and no more than one successor except for the exit)
+
+Blocks are important because:
+ - They will be directly translated to C# without any control flow
+ - We can do optimization like removing intermediate values and flag calculations if they are erased lated in the block without beeing used
+ - We can do good looking ifs for exit nodes if the conditionals depend on the flags and we know where in the node the flags have been modified (neat!)
+
+```C#
+class CfgBlock : CfgNode {
+  // for goto target
+  int id;
+  List<CfgNode> Nodes {get;}
+  // redefine Predecessors property to use the first item of Nodes predecessors and Successors the last item Successors
+}
+
+How to convert the graph of CfgNode to a graph of CfgBlock
+ - Maintain a Dictionary<CfgNode, CfgBlock> (called encountered) to know what has been generated
+ - Browse the graph of CfgBlock for each root
+ - When finding a CfgNode that is not in encountered, create a CfgBlock that correspond to it and add it to encountered. the Id could just be the size of the encountered dictionary.
+ - Add CfgBlock to the CfgNode, and do the same thing for its successors until a node with more than one predecessor / successor is encountered:
+  - If a node with more than one predecessor is encountered, do not add it to the CfgBlock. The block is done.
+  - If a node with more than one successors is encountered, add it. The block is done.
+ - Do the same recursively for each exit node of the cfgblock that has been processed successors.
+
+At the end we should have a grah of Root -> CfgBlock. Are we ready to generate some C#? Not yet.
+
+### Split the graph into functions
