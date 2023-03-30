@@ -164,7 +164,7 @@ The graph of RawInstruction is good for the emulation phase because it allows to
 But it is too crude to be able to use it for the next steps.
 
 Let's convert it to higher level structure:
-```
+```C#
 class CfgNode {
   SegmentedAddress address;
   List<CfgNode> Predecessors {get;set;};
