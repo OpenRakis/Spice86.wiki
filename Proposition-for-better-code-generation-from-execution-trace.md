@@ -145,23 +145,27 @@ When we load from disk:
  - We fill encounteredInstructionsForAddress so that recording can work as before
  - We set root and currentInstruction as it is in disk
  - Nothing else is needed. If CPU modifies code it will be detected at execution time when trying to attach the new instruction to the graph.
+
 ## Code generation from the CFG
 Code generation would happen when data dump occurs. There are several steps to go from the CFG to actual C# files
 
-Emulator outputs a very crude CFG that is not very useable as is for code generation.
-We need to transform it in several stages to be able to output useable C#:
+Emulator outputs a very crude CFG that is not very usable as is for code generation.
+We need to transform it in several stages to be able to output usable C#:
  - Give meaning to the bytes and have a graph of nodes with a meaning instead of bytes nodes.
  - Make links between nodes bidirectional so we know what is the predecessor
- - Group together instructions from self modifying code that are at the same address and that can be expressed as one instead of n instructions. Think about MOV AX, 1234 with the 1234 part beeing modified
+ - Group together instructions from self modifying code that are at the same address and that can be expressed as one instead of n instructions. Think about MOV AX, 1234 with the 1234 part being modified
  - Insert new nodes in the graph that are not instructions to handle self modifying code
  - Group instructions in blocks
  - Split the graph into functions
  - Generate C# from each function graph
 
-### Convert the emulator graph to CFG node graph
+### Convert the CFG emulator graph to a higher level CFG graph
 
 The graph of RawInstruction is good for the emulation phase because it allows to register code flow with minimal performance impact.
+
 But it is too crude to be able to use it for the next steps.
+
+We need a better representation of the instructions and of the flow in order to be able to use the graph to do generate beautiful C# :)
 
 Let's convert it to higher level structure:
 ```C#
