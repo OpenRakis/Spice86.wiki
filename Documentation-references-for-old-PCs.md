@@ -11,3 +11,6 @@ https://www.ctyme.com/intr/int.htm
 Instructions reference: https://www.felixcloutier.com/x86/
 
 Instructions parsing: http://www.c-jump.com/CIS77/CPU/x86/index.html
+
+# VGA
+Bochs VGA Bios source code: https://github.com/miurahr/vgabios/tree/master
