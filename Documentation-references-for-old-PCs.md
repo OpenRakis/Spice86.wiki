@@ -14,3 +14,6 @@ Instructions parsing: http://www.c-jump.com/CIS77/CPU/x86/index.html
 
 # VGA
 Bochs VGA Bios source code: https://github.com/miurahr/vgabios/tree/master
+
+# Misc
+Hardware Check program: https://winworldpc.com/product/checkit/1x
