@@ -15,7 +15,7 @@ https://discord.gg/vxwSUhwRBr
 | gu3 | ScummVM contributor |
 | debrouxl | Dune reverse-engineering |
 | Smoke Nightvogue | Dune reverse-engineering |
-| llm / LowLevelManh | Alpha Waves reverse-engineering |
+| llm / LowLevelMahn | Alpha Waves reverse-engineering |
 | bluegr | ScummVM contributor |
 | xor2003 | masm2c, DOS games reverse-engineering |
 | DrStephenCW | Virgin Int. VP of Product Dev. (Virgin Games was the publisher for Dune) |
