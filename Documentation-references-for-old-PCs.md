@@ -15,5 +15,8 @@ Instructions parsing: http://www.c-jump.com/CIS77/CPU/x86/index.html
 # VGA
 Bochs VGA Bios source code: https://github.com/miurahr/vgabios/tree/master
 
+# I/O ports
+XT, AT and PS/2	 I/O port addresses: https://bochs.sourceforge.io/techspec/PORTS.LST
+
 # Misc
 Hardware Check program: https://winworldpc.com/product/checkit/1x
