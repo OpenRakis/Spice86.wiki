@@ -18,5 +18,8 @@ Bochs VGA Bios source code: https://github.com/miurahr/vgabios/tree/master
 # I/O ports
 XT, AT and PS/2	 I/O port addresses: https://bochs.sourceforge.io/techspec/PORTS.LST
 
+# PIT8254
+https://www.scs.stanford.edu/23wi-cs212/pintos/specs/8254.pdf
+
 # Misc
 Hardware Check program: https://winworldpc.com/product/checkit/1x
