@@ -1,6 +1,6 @@
 # Spice86 Internal debugger
 
-Available in the Debug menu (unless GDB is used), it will show this window:
+Available in the Debug menu (even if GDB is used), it will show this window:
 
 ![image](https://github.com/user-attachments/assets/258b74a9-7d91-4007-b898-ff0e8cb1f8d2)
 
