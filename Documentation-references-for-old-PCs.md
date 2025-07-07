@@ -7,6 +7,8 @@ https://helppc.netcore2k.net/topics
 
 https://www.ctyme.com/intr/int.htm
 
+IBM PC Bios implementation: https://github.com/kaneton/appendix-bios/tree/master
+
 # CPU
 Instructions reference: https://www.felixcloutier.com/x86/
 
