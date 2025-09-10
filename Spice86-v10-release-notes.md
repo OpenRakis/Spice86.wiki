@@ -36,7 +36,7 @@
 ## 🐞 Bug Fixes
 
 - 🛠️ **Dune floppy version now supported!**  
-  *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Stefan Hueg
+  *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Kevin
 - 🛠️ **cadaver CfgCpu hanging fixed** (#1309) — Stefan Hueg
 - 🛠️ **Crash in threadpool thread accessing UI object fixed** (#1315) — Maximilien Noal
 - 🛠️ **Maximize conventional memory to 638,720 bytes** (#1314) — Maximilien Noal
