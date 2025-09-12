@@ -8,7 +8,7 @@
 - **OPL3 FM chip music quality is improved, especially with CPU speed limiting enabled.**
 - **Reverse engineering workflows are much smoother and more productive.**
 - **XMS has been implemented (real mode only!)**
-- **UI Automation supported has been vastly improved**
+- **UI Automation support has been vastly improved**
 - **Lots and lots of bug fixes**
 ---
 
@@ -36,7 +36,7 @@
 ## 🐞 Bug Fixes
 
 - 🛠️ **Dune floppy version now supported!**  
-  *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Kevin
+  *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Stefan Hueg and Kevin
 - 🛠️ **cadaver CfgCpu hanging fixed** (#1309) — Stefan Hueg
 - 🛠️ **Crash in threadpool thread accessing UI object fixed** (#1315) — Maximilien Noal
 - 🛠️ **Maximize conventional memory to 638,720 bytes** (#1314) — Maximilien Noal
@@ -66,4 +66,4 @@
 
 ## 🙏 Thank You Contributors!
 
-Alberto Marnetto, Ales Teska, Artjom Vejsel, Edu Garcia, Ivan Kuzmenko, John Källén, Joris van Eijden, Karl Lenz, Kevin Ferrare, LowLevelMahn, Maximilien Noal, Stefan Hueg, codengine
+Alberto Marnetto, Ales Teska, Artjom Vejsel, Edu Garcia, Ivan Kuzmenko, John Källén, Joris van Eijden, Karl Lenz, Kevin Ferrare, LowLevelMahn, Maximilien Noal, Stefan Hueg
