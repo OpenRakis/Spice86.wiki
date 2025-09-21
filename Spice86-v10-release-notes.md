@@ -4,6 +4,7 @@
 
 - **CPU emulation is now more correct and robust!**
 - **Dune floppy version is now supported.**
+- *Dune II does not crash the emulator anymore on mission success*
 - **Jill of the Jungle and many more games now work out of the box.**
 - **OPL3 FM chip music quality is improved, especially with CPU speed limiting enabled.**
 - **Reverse engineering workflows are much smoother and more productive.**
@@ -37,11 +38,11 @@
 
 - 🛠️ **Dune floppy version now supported!**  
   *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Stefan Hueg and Kevin
+- 🛠️ **Fix for writing the same character multiple times (#1200) - Joris van Eijden
+- 🛠️ **Dune2 writes debug information to 0xB0000+ which on real hardware would be visible on a secondary monochrome monitor** (#1208) — Joris van Eijden
 - 🛠️ **cadaver CfgCpu hanging fixed** (#1309) — Stefan Hueg
-- 🛠️ **Crash in threadpool thread accessing UI object fixed** (#1315) — Maximilien Noal
 - 🛠️ **Maximize conventional memory to 638,720 bytes** (#1314) — Maximilien Noal
 - 🛠️ **Crash on SingleOrDefault with Linear comparison fixed** (#1310) — Maximilien Noal
-- 🛠️ **Package upgrade broke master (font resource ?) fixed** (#1299) — Maximilien Noal
 - 🛠️ **Various fixes to make debugging smoother. GDB server improvements** (#1297) — Kevin
 - 🛠️ **dos IOCTL typo fixed (0, not 9)** (#1292) — Maximilien Noal
 - 🛠️ **Correct image size calculation** (#1287) — Stefan Hueg
