@@ -38,7 +38,7 @@
 
 - 🛠️ **Dune floppy version now supported!**  
   *Merge pull request #1333 from OpenRakis/bugfix/fix_floppy_dune* — Stefan Hueg and Kevin
-- 🛠️ **Fix for writing the same character multiple times (#1200) - Joris van Eijden
+- 🛠️ **Fix for writing the same character multiple times (#1200)** - Joris van Eijden
 - 🛠️ **Dune2 writes debug information to 0xB0000+ which on real hardware would be visible on a secondary monochrome monitor** (#1208) — Joris van Eijden
 - 🛠️ **cadaver CfgCpu hanging fixed** (#1309) — Stefan Hueg
 - 🛠️ **Maximize conventional memory to 638,720 bytes** (#1314) — Maximilien Noal
