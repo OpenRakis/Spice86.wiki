@@ -24,5 +24,8 @@ XT, AT and PS/2	 I/O port addresses: https://bochs.sourceforge.io/techspec/PORTS
 # PIT8254
 https://www.scs.stanford.edu/23wi-cs212/pintos/specs/8254.pdf
 
+# PIC8259
+https://pdos.csail.mit.edu/6.828/2010/readings/hardware/8259A.pdf
+
 # Misc
 Hardware Check program: https://winworldpc.com/product/checkit/1x
