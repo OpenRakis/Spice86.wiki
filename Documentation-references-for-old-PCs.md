@@ -14,14 +14,15 @@ Instructions reference: https://www.felixcloutier.com/x86/
 
 Instructions parsing: http://www.c-jump.com/CIS77/CPU/x86/index.html
 
-COMPAQ EGA Technical Reference Guide (1986): https://archive.org/details/trg-enhanced-color-graphics-board-1986-12/mode/1up
-
-IBM VGA/XGA Technical Reference Manual (1992): https://archive.org/details/bitsavers_ibmpccardseferenceManualMay92_1756350/mode/1up
-
 # VGA
 Bochs VGA Bios source code: https://github.com/miurahr/vgabios/tree/master
 
 Standard VGA Registers: https://corbatech.sourceforge.net/appleII/SecondSightVGARegisters.pdf
+
+COMPAQ EGA Technical Reference Guide (1986): https://archive.org/details/trg-enhanced-color-graphics-board-1986-12/mode/1up
+
+IBM VGA/XGA Technical Reference Manual (1992): https://archive.org/details/bitsavers_ibmpccardseferenceManualMay92_1756350/mode/1up
+
 # I/O ports
 XT, AT and PS/2	 I/O port addresses: https://bochs.sourceforge.io/techspec/PORTS.LST
 
