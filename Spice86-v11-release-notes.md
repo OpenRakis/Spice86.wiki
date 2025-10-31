@@ -4,7 +4,7 @@ CfgCpu public types formerly named Discriminator* are now Signature*; rename any
 
 IMemory/Memory more clearly implements SneakilyRead/SneakilyWrite methods so memory can be read/written to without trigerring breakpoints.
 
-Mouse driver contract exposes MouseStatusRecord CurrentMouseStatus instead of GetCurrentMouseStatus() and renames the DTO; adjust implementations and overrides (#1421).
+Mouse driver contract exposes MouseStatusRecord CurrentMouseStatus instead of GetCurrentMouseStatus() and renames were done to the mouse classes; adjust implementations and overrides (#1421).
 
 Callback API switched ICallback.Index to ushort and dropped the EmulationLoopRecall helper—update custom callbacks and remove dependencies on the deleted class (#1338, #1404).
 
