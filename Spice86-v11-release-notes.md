@@ -6,7 +6,9 @@ IMemory/Memory more clearly implements SneakilyRead/SneakilyWrite methods so mem
 
 Mouse driver contract exposes MouseStatusRecord CurrentMouseStatus instead of GetCurrentMouseStatus() and renames were done to the mouse classes; adjust implementations and overrides (#1421).
 
-Callback API switched ICallback.Index to ushort and dropped the EmulationLoopRecall helper—update custom callbacks and remove dependencies on the deleted class (#1338, #1404).
+Callback API switched ICallback.Index to ushort 
+
+As it was too much of a headache, we dropped the EmulationLoopRecall helper - remove dependencies on the deleted class (#1338, #1404).
 
 # New Features
 
