@@ -18,7 +18,11 @@ Tooling can export video-card information and automatically allocates callback n
 # Fixes
 
 corrected EMS status reporting, ensured stack wrap-around at segment limits, honored VGA vertical-sync write protection, and avoided input events while paused (#1451, #1392, #1428, #1336).
+
 Emulator UI: repaired the main window layout, hid cycle counters when the null limiter is active, and stabilized keyboard focus/bindings (#1424, #1423, #1411).
+
 Debugger stability: stopped duplicate breakpoint reloads, unified address parsing, and fixed conditional breakpoint type defaults (#1418, #1417, #1419, #1420).
+
 DOS correctness: treated INT 21h/0x42 offsets as signed, allowed reopening files without closing, and fixed wildcard matching for SimCity (#1402, #1365, #1343).
+
 Logging & diagnostics: avoided noisy GDB shutdown errors, improved logging performance, and fixed a typo in the video controller register (#1340, #1416, #1409, #1400).
