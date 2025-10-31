@@ -1,15 +1,18 @@
 # Breaking Changes
 
 CfgCpu public types formerly named Discriminator* are now Signature*; rename any consuming code and related helpers (#1337).
-IMemory requires new SneakilyRead/SneakilyWrite hooks so custom memory providers must implement the additional methods (#1413).
+
+IMemory/Memory more clearly implements SneakilyRead/SneakilyWrite methods so memory can be read/written to without trigerring breakpoints.
+
 Mouse driver contract exposes MouseStatusRecord CurrentMouseStatus instead of GetCurrentMouseStatus() and renames the DTO; adjust implementations and overrides (#1421).
+
 Callback API switched ICallback.Index to ushort and dropped the EmulationLoopRecall helper—update custom callbacks and remove dependencies on the deleted class (#1338, #1404).
 
 # New Features
 
 Internal Debugger now persists user breakpoints, offers bulk enable/disable controls, and supports conditional memory breakpoints that gate on byte values (#1300, #1413).
 
-UI adds an on-screen emulated mouse position, a dedicated data-segment memory tab, and refreshed AvaloniaHex rendering in the memory view (#1421, #1341, #1431).
+UI adds an on-screen emulated mouse position, a dedicated data-segment memory tab, and an update of AvaloniaHex improved clarity of the memory view (#1421, #1341, #1431).
 
 DOS file manager handles relative seeks and surfaces strongly typed volume/device metadata for override authors (#1426, #1410).
 
