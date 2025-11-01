@@ -22,7 +22,11 @@ Tooling can export video-card information and automatically allocates callback n
 
 # Fixes
 
-corrected EMS status reporting, ensured stack wrap-around at segment limits, honored VGA vertical-sync write protection, and avoided input events while paused (#1451, #1392, #1428, #1336).
+corrected EMS status reporting, ensured stack wrap-around at segment limits
+
+Honored VGA vertical-sync write protection, fixes EXODUS game.
+
+Avoided input events while paused (#1451, #1392, #1428, #1336).
 
 Emulator UI: repaired the main window layout, hid cycle counters when the null limiter is active, and stabilized keyboard focus/bindings (#1424, #1423, #1411).
 
