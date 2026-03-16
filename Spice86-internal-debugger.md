@@ -2,7 +2,7 @@
 
 Available in the Debug menu (even if GDB is used), it will show this window:
 
-![image](https://github.com/user-attachments/assets/258b74a9-7d91-4007-b898-ff0e8cb1f8d2)
+<img width="2555" height="1395" alt="image" src="https://github.com/user-attachments/assets/a2ff8024-5222-43a9-89da-cbe5bb3cf12d" />
 
 ## Features
 
