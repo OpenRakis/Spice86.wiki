@@ -2,7 +2,8 @@
 
 Available in the Debug menu (even if GDB is used), it will show this window:
 
-<img width="2555" height="1395" alt="image" src="https://github.com/user-attachments/assets/a2ff8024-5222-43a9-89da-cbe5bb3cf12d" />
+<img width="1468" height="1170" alt="image" src="https://github.com/user-attachments/assets/ceb8fd79-dcc7-4b10-a5fa-55dd46974170" />
+
 
 ## Features
 
