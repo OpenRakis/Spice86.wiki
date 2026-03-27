@@ -3,7 +3,7 @@
 **Game**: Dune (DNCDPRG.EXE)  
 **Branch**: `feature/deterministic_vga_engine` (PR #2005)  
 **Date**: March 27, 2026  
-**Machine**: 16-core CPU, NVIDIA GPU (driver 591.86), Windows  
+**Machine**: 16-core CPU, NVIDIA GPU 5090 RTX (driver 591.86), Windows 11, 32 GB RAM, 32 GB VRAM  
 **Tools**: dotnet-trace 9.0.661903, WPR 10.0.26100, xperf 10.0.26100  
 
 ---
