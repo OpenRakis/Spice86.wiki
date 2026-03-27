@@ -8,6 +8,28 @@
 
 ---
 
+## Start point
+
+VSCode, GitHub Copilot Pro+, Claude Opus 4.6 (High reasonning mode)
+
+Prompt:
+
+launch the profiler to iterate with it on Video performance problems.
+We have a UI thread.
+A video thread.
+A System.Timers.Timer thread.
+80 of the time is spent waiting for changes.
+AvaloniaUI uses OpenGL anyway so it's fast.
+The problem is not with the GC.
+If the Releasse build is used: no issue.
+This PR makes the video determinstic, but performance is also worse compared to master.
+We have dosbox-staging for comparison.
+I suspect thread context changes a lot.
+What does dosbox staging do ?
+Second step would be to launch the .NET Profiler.
+I want a full detailed reports with several analysis
+Now we are in VSCode, VS Profiler will be later
+
 ## 1. Trace Files Captured
 
 | Trace | Tool | Format | Size | Duration |
