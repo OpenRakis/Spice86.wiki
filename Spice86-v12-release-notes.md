@@ -20,6 +20,7 @@ The heaviest areas of change are the CfgCpu instruction pipeline, the DOS kernel
 | **Bruno Martinez** |
 | **Karl Lenz** |
 | **Joris van Eijden** |
+| **Ievgenii Meshcheriakov** |
 | **Maximilien Noal** |
 ---
 
@@ -29,6 +30,9 @@ List of pull requests in this release:
 
 | PR | Summary | Lead contributor(s) |
 |---|---|---|
+| [#1924](https://github.com/OpenRakis/Spice86/pull/1924) | MCP Server for reverse engineering (stdio + HTTP/SSE transports, CPU/memory/video/audio/input tools, UI integration) | Joris van Eijden (initial implementation), Maximilien Noal (completion) |
+| [#2053](https://github.com/OpenRakis/Spice86/pull/2053) | MCP: improve tool descriptions, inline screenshots, custom tool suppliers | Joris van Eijden |
+| [#1971](https://github.com/OpenRakis/Spice86/pull/1971) | HTTP server for memory read/write by other processes | Kevin (idea, inspiration from DOSBox Staging), Maximilien Noal (implementation) |
 | [#1486](https://github.com/OpenRakis/Spice86/pull/1486) | CfgCpu AST converted to .NET Expression trees | Kevin |
 | [#1427](https://github.com/OpenRakis/Spice86/pull/1427) | New PIT, PIC, OPL3, Adlib Gold, DMA, and many Sound Blaster improvements | Stefan Hueg |
 | [#1467](https://github.com/OpenRakis/Spice86/pull/1467) | CfgCpu instruction correctness fixes (ENTER, LEA, Jcc, ROR, SALC, ALU alignment with DOSBox) | Stefan Hueg |
@@ -55,11 +59,24 @@ List of pull requests in this release:
 | [#1870](https://github.com/OpenRakis/Spice86/pull/1870) | Log registers in heavy log | Kevin |
 | [#1908](https://github.com/OpenRakis/Spice86/pull/1908) | Replace NukedOPL3 in-tree port with NuGet package | Stefan Hueg |
 | [#1909](https://github.com/OpenRakis/Spice86/pull/1909) | Ignore MSHERC.COM's INT 10h/AH=EFh | LowLevelMahn |
+| [#1947](https://github.com/OpenRakis/Spice86/pull/1947) | PCM performance fix | Maximilien Noal |
+| [#1948](https://github.com/OpenRakis/Spice86/pull/1948) | Display correct link type in CFG | Kevin |
+| [#1778](https://github.com/OpenRakis/Spice86/pull/1778) | Preliminary single-step tests with revocation list support | Kevin |
+| [#1961](https://github.com/OpenRakis/Spice86/pull/1961) | Jump arc visualization in disassembly view | Maximilien Noal |
+| [#1966](https://github.com/OpenRakis/Spice86/pull/1966) | Fix CALL-to-RET link self-modifying code detection | Kevin |
+| [#1994](https://github.com/OpenRakis/Spice86/pull/1994) | VGA renderer depends on emulated time; InstructionsPerSecond restored | Kevin |
+| [#2005](https://github.com/OpenRakis/Spice86/pull/2005) | Event-based VGA rendering for deterministic registers and improved performance | Kevin |
+| [#2011](https://github.com/OpenRakis/Spice86/pull/2011) | Allocate space for all DosSysVars | Ievgenii Meshcheriakov |
+| [#2012](https://github.com/OpenRakis/Spice86/pull/2012) | Theme-aware, syntax-highlighted CFG graph rendering | Maximilien Noal |
+| [#2032](https://github.com/OpenRakis/Spice86/pull/2032) | Benchmark mode: stop emulator after N cycles | Kevin |
+| [#2040](https://github.com/OpenRakis/Spice86/pull/2040) | VGA horizontal pixel panning (AR13 smooth scrolling) | Copilot |
 
 ---
 
 ## 3. New Features
 
+- **MCP Server for reverse engineering** ([#1924](https://github.com/OpenRakis/Spice86/pull/1924), Joris van Eijden / Maximilien Noal): Model Context Protocol server with stdio and HTTP/SSE transports. Exposes CPU state, memory, video, audio, input, I/O ports, breakpoints, EMS/XMS, and CFG inspection tools. UI integration with enable/disable per-tool and port display. Custom tool supplier support ([#2053](https://github.com/OpenRakis/Spice86/pull/2053), Joris van Eijden).
+- **HTTP server for external memory access** ([#1971](https://github.com/OpenRakis/Spice86/pull/1971), idea from Kevin, inspired by DOSBox Staging, Maximilien Noal): REST API for reading/writing emulator memory from external processes, with A20Gate-aware addressing, validation, and UI.
 - **Cross-platform audio overhaul** ([#1635](https://github.com/OpenRakis/Spice86/pull/1635)): single audio thread, complete SB PCM/DSP/hardware-mixer emulation, SB reset delay, OPL port read/write delays, SB variant selection, OPL3/OPL2/dual OPL2, Adlib Gold music and surround effects, rewired PC Speaker, and a full software mixer UI.
 - **CPU Heavy log and ASM output** ([#1850](https://github.com/OpenRakis/Spice86/pull/1850), [#1855](https://github.com/OpenRakis/Spice86/pull/1855), [#1870](https://github.com/OpenRakis/Spice86/pull/1870), Kevin / Kevin Ferrare): heavy-log mode records register state per instruction; DOSBox-compatible ASM output format added for easier side-by-side comparison.
 - **Emulator state serialization refactor** ([#1852](https://github.com/OpenRakis/Spice86/pull/1852), Kevin Ferrare): save executed instructions as assembly listings; unified state export API.
@@ -85,6 +102,8 @@ List of pull requests in this release:
 - **Ignore MSHERC.COM's INT 10h/AH=EFh** ([#1909](https://github.com/OpenRakis/Spice86/pull/1909), LowLevelMahn).
 - **Open the same file handles as DOS** ([#1869](https://github.com/OpenRakis/Spice86/pull/1869), Alberto Marnetto).
 - **VgaBios INT 10h,0Bh handling** ([#1857](https://github.com/OpenRakis/Spice86/pull/1857), Alberto Marnetto).
+- **DosSysVars space allocation** ([#2011](https://github.com/OpenRakis/Spice86/pull/2011), Ievgenii Meshcheriakov): allocate space for all DosSysVars fields.
+- **GitHub Pages site** ([#2018](https://github.com/OpenRakis/Spice86/pull/2018), Copilot).
 
 ---
 
@@ -99,6 +118,12 @@ List of pull requests in this release:
 - 32-bit ROR uses correct modulo.
 - ALU operations aligned with DOSBox behavior.
 - Corruption in Dune fixed ([#1490](https://github.com/OpenRakis/Spice86/pull/1490), Stefan Hueg).
+
+### CPU / CFG
+
+- CALL-to-RET link self-modifying code detection fix ([#1966](https://github.com/OpenRakis/Spice86/pull/1966), Kevin).
+- ModRM parser fix ([#1970](https://github.com/OpenRakis/Spice86/pull/1970), Copilot).
+- Display correct link type in CFG ([#1948](https://github.com/OpenRakis/Spice86/pull/1948), Kevin).
 
 ### Performance
 - Breakpoint handling performance regression fixed ([#1491](https://github.com/OpenRakis/Spice86/pull/1491), Stefan Hueg).
@@ -121,6 +146,8 @@ List of pull requests in this release:
 - Dune 2 crash from DBCS table segmented address miscalculation ([#1775](https://github.com/OpenRakis/Spice86/pull/1775)).
 - Cycles limiting restored (had been accidentally removed) ([#1802](https://github.com/OpenRakis/Spice86/pull/1802)).
 - Invalid opcode exception no longer crashes the emulator ([#1803](https://github.com/OpenRakis/Spice86/pull/1803), Kevin).
+- Allocate space for all DosSysVars ([#2011](https://github.com/OpenRakis/Spice86/pull/2011), Ievgenii Meshcheriakov).
+- IregsFrameSize at 0 prevents stack corruption ([#2035](https://github.com/OpenRakis/Spice86/pull/2035)).
 
 ### Game-specific fixes
 - Alpha Waves: TSR support fix ([#1854](https://github.com/OpenRakis/Spice86/pull/1854)); INT 21h/4Ah specific behavior ([#1867](https://github.com/OpenRakis/Spice86/pull/1867)).
@@ -212,10 +239,43 @@ The following changes in `Spice86.Core` and `Spice86.Shared` may require updates
 
 ## 8. Detailed Commit-by-Commit Changes
 
+### April 2026
+
+| Hash | Date | Author | Subject |
+|---|---|---|---|
+| 27ff2ff | 2026-04-03 | Maximilien Noal | chore: v12 of Nuget package ([#2054](https://github.com/OpenRakis/Spice86/pull/2054)) |
+| 424154a | 2026-04-01 | Copilot | Implement VGA horizontal pixel panning (AR13 smooth scrolling) ([#2040](https://github.com/OpenRakis/Spice86/pull/2040)) |
+| 043bbbf | 2026-04-01 | Joris van Eijden | feat(mcp): improve tool descriptions, inline screenshots, and enable custom tool suppliers ([#2053](https://github.com/OpenRakis/Spice86/pull/2053)) |
+| f6b0ae3 | 2026-04-01 | Kevin | feat: Make VGA rendering happen on event base, deterministic registers, renderer perf ([#2005](https://github.com/OpenRakis/Spice86/pull/2005)) |
+
 ### March 2026
 
 | Hash | Date | Author | Subject |
 |---|---|---|---|
+| e33dc46 | 2026-03-28 | Maximilien Noal | fix: VgaFunctionnality double-division of text amount ([#2036](https://github.com/OpenRakis/Spice86/pull/2036)) |
+| aad2b63 | 2026-03-28 | Maximilien Noal | fix: IregsFrameSize at 0 prevents stack corruption ([#2035](https://github.com/OpenRakis/Spice86/pull/2035)) |
+| 27191f3 | 2026-03-28 | Maximilien Noal | chore: remove small oversights ([#2034](https://github.com/OpenRakis/Spice86/pull/2034)) |
+| 28b546e | 2026-03-27 | Maximilien Noal | Feature: MCP Server for reverse engineering ([#1924](https://github.com/OpenRakis/Spice86/pull/1924)) |
+| 79ed682 | 2026-03-27 | Maximilien Noal | feat: Theme-aware, syntax-highlighted CFG graph rendering ([#2012](https://github.com/OpenRakis/Spice86/pull/2012)) |
+| 0b5ee44 | 2026-03-27 | Kevin | feat: Benchmark mode, stop emulator after N cycles ([#2032](https://github.com/OpenRakis/Spice86/pull/2032)) |
+| f8d03c7 | 2026-03-25 | Maximilien Noal | fix: PCM bug via corrected 11.4 Spice86.Audio package ([#2031](https://github.com/OpenRakis/Spice86/pull/2031)) |
+| 8348945 | 2026-03-24 | Maximilien Noal | Feature: HTTP server for memory read/write by other processes ([#1971](https://github.com/OpenRakis/Spice86/pull/1971)) |
+| b9f5fec | 2026-03-24 | Copilot | Add GitHub Pages site for Spice86 ([#2018](https://github.com/OpenRakis/Spice86/pull/2018)) |
+| b5cd8c7 | 2026-03-24 | Maximilien Noal | refactor: command line parsing ([#2019](https://github.com/OpenRakis/Spice86/pull/2019)) |
+| a28efa2 | 2026-03-22 | Ievgenii Meshcheriakov | fix: allocate space for all DosSysVars ([#2011](https://github.com/OpenRakis/Spice86/pull/2011)) |
+| 3e66bd2 | 2026-03-20 | Maximilien Noal | fix: remove some constant GC allocations from ToBits method ([#2008](https://github.com/OpenRakis/Spice86/pull/2008)) |
+| a62c216 | 2026-03-19 | Maximilien Noal | fix: fix both pause/unpause and step into and step over ([#1968](https://github.com/OpenRakis/Spice86/pull/1968)) |
+| 0fe4979 | 2026-03-18 | Maximilien Noal | chore: update packages ([#1959](https://github.com/OpenRakis/Spice86/pull/1959)) |
+| 397a716 | 2026-03-17 | Kevin | fix: VGA renderer depends on emulated time, InstructionsPerSecond restored ([#1994](https://github.com/OpenRakis/Spice86/pull/1994)) |
+| a10ce01 | 2026-03-16 | Maximilien Noal | feature: Add jump arc visualization to disassembly view ([#1961](https://github.com/OpenRakis/Spice86/pull/1961)) |
+| 025ca02 | 2026-03-15 | Copilot | chore: Display last CFG node rendering in SingleStepTest failure messages and fix modrm parser ([#1970](https://github.com/OpenRakis/Spice86/pull/1970)) |
+| c1c3ae7 | 2026-03-13 | Kevin | fix: CALL to RET link does not detect self modifying code in some cases ([#1966](https://github.com/OpenRakis/Spice86/pull/1966)) |
+| 3d34410 | 2026-03-13 | Maximilien Noal | chore: better debug window icon ([#1965](https://github.com/OpenRakis/Spice86/pull/1965)) |
+| a3bfc47 | 2026-03-12 | Maximilien Noal | Fix: MT32 and General MIDI were silent ([#1963](https://github.com/OpenRakis/Spice86/pull/1963)) |
+| 52e4e89 | 2026-03-11 | Maximilien Noal | fix: step into ([#1960](https://github.com/OpenRakis/Spice86/pull/1960)) |
+| 94c9ad0 | 2026-03-11 | Kevin | feat: Preliminary single step tests with revocation lists ([#1778](https://github.com/OpenRakis/Spice86/pull/1778)) |
+| 6bb3127 | 2026-03-11 | Kevin | fix: Display correct link type ([#1948](https://github.com/OpenRakis/Spice86/pull/1948)) |
+| 19e5deb | 2026-03-08 | Maximilien Noal | Fix: PCM Performance, and v12 of Nuget package release (once merged) ([#1947](https://github.com/OpenRakis/Spice86/pull/1947)) |
 | e1f252e | 2026-03-08 | Maximilien Noal | docs: document SB type preferences |
 | c82550b | 2026-03-08 | Maximilien Noal | docs: Lands Of Lore prefers SbType SB2 to not crash |
 | 145a9a4 | 2026-03-08 | Maximilien Noal | fix: PCM performance and reliability with tick mode |
