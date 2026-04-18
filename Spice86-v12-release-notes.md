@@ -45,7 +45,7 @@ New games (fully) working now:
 | **Maximilien Noal** |
 ---
 
-## 2. PR-Driven Changes
+## 2. PR-Driven View of Changes
 
 List of pull requests in this release:
 
@@ -95,7 +95,7 @@ List of pull requests in this release:
 
 ---
 
-## 3. New Features
+## 3. New Features and enhancements
 
 - **MCP Server for reverse engineering** ([#1924](https://github.com/OpenRakis/Spice86/pull/1924), Joris van Eijden / Maximilien Noal): Model Context Protocol server with stdio and HTTP/SSE transports. Exposes CPU state, memory, video, audio, input, I/O ports, breakpoints, EMS/XMS, and CFG inspection tools. UI integration with enable/disable per-tool and port display. Custom tool supplier support ([#2053](https://github.com/OpenRakis/Spice86/pull/2053), Joris van Eijden).
 - **HTTP server for external memory access** ([#1971](https://github.com/OpenRakis/Spice86/pull/1971), idea from Kevin, inspired by DOSBox Staging, Maximilien Noal): REST API for reading/writing emulator memory from external processes, with A20Gate-aware addressing, validation, and UI.
@@ -124,8 +124,6 @@ List of pull requests in this release:
 - **Ignore MSHERC.COM's INT 10h/AH=EFh** ([#1909](https://github.com/OpenRakis/Spice86/pull/1909), LowLevelMahn).
 - **Open the same file handles as DOS** ([#1869](https://github.com/OpenRakis/Spice86/pull/1869), Alberto Marnetto).
 - **VgaBios INT 10h,0Bh handling** ([#1857](https://github.com/OpenRakis/Spice86/pull/1857), Alberto Marnetto).
-- **DosSysVars space allocation** ([#2011](https://github.com/OpenRakis/Spice86/pull/2011), Ievgenii Meshcheriakov): allocate space for all DosSysVars fields.
-- **GitHub Pages site** ([#2018](https://github.com/OpenRakis/Spice86/pull/2018), Copilot).
 
 ---
 
@@ -170,6 +168,7 @@ List of pull requests in this release:
 - Invalid opcode exception no longer crashes the emulator ([#1803](https://github.com/OpenRakis/Spice86/pull/1803), Kevin).
 - Allocate space for all DosSysVars ([#2011](https://github.com/OpenRakis/Spice86/pull/2011), Ievgenii Meshcheriakov).
 - IregsFrameSize at 0 prevents stack corruption ([#2035](https://github.com/OpenRakis/Spice86/pull/2035)).
+- **DosSysVars space allocation** ([#2011](https://github.com/OpenRakis/Spice86/pull/2011), Ievgenii Meshcheriakov): allocate space for all DosSysVars fields.
 
 ### Game-specific fixes
 - Alpha Waves: TSR support fix ([#1854](https://github.com/OpenRakis/Spice86/pull/1854)); INT 21h/4Ah specific behavior ([#1867](https://github.com/OpenRakis/Spice86/pull/1867)).
@@ -186,7 +185,7 @@ List of pull requests in this release:
 - Video aspect ratio corrected with dynamic ScaleTransform ([#1833](https://github.com/OpenRakis/Spice86/pull/1833)).
 - PCM performance and reliability with tick mode.
 - GetFunctionalityInfo now returns real values instead of dummies (Stefan Hueg, [#1487](https://github.com/OpenRakis/Spice86/pull/1487)).
-- EGA/VGA read mode 1 per-plane contributions respected (Karl Lenz).
+- Cadaver rendering fix (Respect EGA/VGA read mode 1 contributions per plane in the video renderer) ([#1563](https://github.com/OpenRakis/Spice86/pull/1563), Karl Lenz).
 
 ### Debugger / UI
 - Memory view regression fixed ([#1465](https://github.com/OpenRakis/Spice86/pull/1465)).
