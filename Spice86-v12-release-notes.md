@@ -18,7 +18,7 @@ Dune:
 Known issues:
 - The Dune demo glitches out
 
-New games working (among a lot of others):
+New games working:
 
 - The Summonning
 - F-15 Strike Eagle II
