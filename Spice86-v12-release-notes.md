@@ -30,10 +30,10 @@ List of pull requests in this release:
 
 | PR | Summary | Lead contributor(s) |
 |---|---|---|
-| [#1924](https://github.com/OpenRakis/Spice86/pull/1924) | MCP Server for reverse engineering (stdio + HTTP/SSE transports, CPU/memory/video/audio/input tools, UI integration) | Joris van Eijden (initial implementation), Maximilien Noal (completion) |
-| [#2053](https://github.com/OpenRakis/Spice86/pull/2053) | MCP: improve tool descriptions, inline screenshots, custom tool suppliers | Joris van Eijden |
-| [#1971](https://github.com/OpenRakis/Spice86/pull/1971) | HTTP server for memory read/write by other processes | Kevin (idea, inspiration from DOSBox Staging), Maximilien Noal (implementation) |
 | [#1486](https://github.com/OpenRakis/Spice86/pull/1486) | CfgCpu AST converted to .NET Expression trees | Kevin |
+| [#1924](https://github.com/OpenRakis/Spice86/pull/1924) | MCP Server for reverse engineering (stdio + HTTP/SSE transports, CPU/memory/video/audio/input tools, UI integration) | Joris van Eijden (initial implementation), Maximilien Noal (completion) - Uses the .NET 10 MCP SDK |
+| [#2053](https://github.com/OpenRakis/Spice86/pull/2053) | MCP: improve tool descriptions, inline screenshots, custom tool suppliers | Joris van Eijden |
+| [#1971](https://github.com/OpenRakis/Spice86/pull/1971) | HTTP server for memory read/write by other processes | Kevin (idea, inspiration from DOSBox Staging), Maximilien Noal (implementation) - Uses the Kestrel HTTP server from the .NET SDK |
 | [#1427](https://github.com/OpenRakis/Spice86/pull/1427) | New PIT, PIC, OPL3, Adlib Gold, DMA, and many Sound Blaster improvements | Stefan Hueg |
 | [#1467](https://github.com/OpenRakis/Spice86/pull/1467) | CfgCpu instruction correctness fixes (ENTER, LEA, Jcc, ROR, SALC, ALU alignment with DOSBox) | Stefan Hueg |
 | [#1525](https://github.com/OpenRakis/Spice86/pull/1525) | Dock-based debugger window framework | Copilot |
