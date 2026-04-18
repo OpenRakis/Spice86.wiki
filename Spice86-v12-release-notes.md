@@ -24,7 +24,7 @@ The heaviest areas of change are the CfgCpu instruction pipeline, the DOS kernel
 
 ## 2. PR-Driven Changes
 
-High-impact pull requests in this release:
+List of pull requests in this release:
 
 | PR | Summary | Lead contributor(s) |
 |---|---|---|
@@ -144,12 +144,10 @@ High-impact pull requests in this release:
 - Interrupt breakpoint IP display corrected ([#1544](https://github.com/OpenRakis/Spice86/pull/1544)).
 - Step-into and EmulatorBreakpointManager exceptions fixed ([#1547](https://github.com/OpenRakis/Spice86/pull/1547)).
 - Debugger visual glitch when reaching a breakpoint ([#1851](https://github.com/OpenRakis/Spice86/pull/1851)).
-- Dock semi-theme locale forced to en-US ([#1871](https://github.com/OpenRakis/Spice86/pull/1871)).
 - Input event handling moved to emulation thread.
 
 ### Build / CI
 - CS1591 warning treated as error in prerelease workflow ([#1455](https://github.com/OpenRakis/Spice86/pull/1455)/[#1456](https://github.com/OpenRakis/Spice86/pull/1456)).
-- Pre-release CI packaging failure.
 - `\r` constraint removed from CLI parameter parsing ([#1907](https://github.com/OpenRakis/Spice86/pull/1907), LowLevelMahn).
 
 ---
@@ -181,7 +179,6 @@ High-impact pull requests in this release:
 - **Software mixer UI** (part of [#1635](https://github.com/OpenRakis/Spice86/pull/1635)): visual mixer panel for the new audio stack.
 - **CPU Heavy log and ASM output panels** ([#1850](https://github.com/OpenRakis/Spice86/pull/1850), [#1855](https://github.com/OpenRakis/Spice86/pull/1855), [#1870](https://github.com/OpenRakis/Spice86/pull/1870)): new log views showing register state and DOSBox-format assembly.
 - **Breakpoint memory-value conditions** ([#1485](https://github.com/OpenRakis/Spice86/pull/1485)): shared user control for memory breakpoint value conditions across both Breakpoints and Memory views.
-- **Dock semi-theme locale fix** ([#1871](https://github.com/OpenRakis/Spice86/pull/1871)): forced en-US locale for consistent rendering.
 - **Debugger visual fix** ([#1851](https://github.com/OpenRakis/Spice86/pull/1851)): resolved visual glitch when hitting a breakpoint.
 - **Memory view regression fix** ([#1465](https://github.com/OpenRakis/Spice86/pull/1465)).
 
