@@ -20,6 +20,7 @@ Known issues:
 
 New games (fully) working now:
 
+- Sid Meier's Civilization
 - Cadaver (fixed rendering glitch issue)
 - The Summonning
 - F-15 Strike Eagle II
