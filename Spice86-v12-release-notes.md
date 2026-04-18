@@ -18,8 +18,9 @@ Dune:
 Known issues:
 - The Dune demo glitches out
 
-New games working:
+New games (fully) working now:
 
+- Cadaver (fixed rendering glitch issue)
 - The Summonning
 - F-15 Strike Eagle II
 - Wizardry 7
@@ -60,6 +61,7 @@ List of pull requests in this release:
 | [#1544](https://github.com/OpenRakis/Spice86/pull/1544) | Interrupt breakpoint IP display fix | copilot-swe-agent |
 | [#1567](https://github.com/OpenRakis/Spice86/pull/1567) | Conditional breakpoint expressions compiled from CfgCpu AST | Copilot |
 | [#1572](https://github.com/OpenRakis/Spice86/pull/1572) | Emulation loop scheduler redesign with priority-queue event loop | Kevin |
+| [#1563](https://github.com/OpenRakis/Spice86/pull/1563) | Respect EGA/VGA read mode 1 contributions per plane in the video renderer | Karl Lenz |
 | [#1601](https://github.com/OpenRakis/Spice86/pull/1601) | EMS improvements and bug fixes | Copilot |
 | [#1602](https://github.com/OpenRakis/Spice86/pull/1602) | RTC Clock/CMOS device, BIOS Wait handlers, DOS time/date, IVT corruption fix | Copilot |
 | [#1603](https://github.com/OpenRakis/Spice86/pull/1603) | DOS CDS and DBCS structures in DOS kernel initialization | Copilot |
