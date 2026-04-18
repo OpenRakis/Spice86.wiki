@@ -9,6 +9,23 @@
 
 The heaviest areas of change are the CfgCpu instruction pipeline, the DOS kernel and process/memory services, the entire sound stack (Sound Blaster, OPL, Adlib Gold, PC Speaker), the timer/PIT subsystem, and the debugger UI.
 
+Dune:
+
+- Rewritten sound emulation, full Adlib Gold support (including surround module), ported from DOSBox Staging
+- Dune glitch with the CFGCPU fixed.
+- Dune floppy versions freeze fixed
+
+Known issues:
+- The Dune demo glitches out
+
+New games working (among a lot of others):
+
+- The Summonning
+- Wizardry 7
+- Where in Space is Carmen Sandiego
+- Rules of Engagement 2
+- and many more...
+
 ### Contributors
 
 | Contributor |
