@@ -28,9 +28,9 @@ High-impact pull requests in this release:
 
 | PR | Summary | Lead contributor(s) |
 |---|---|---|
+| [#1486](https://github.com/OpenRakis/Spice86/pull/1486) | CfgCpu AST converted to .NET Expression trees | Kevin |
 | [#1427](https://github.com/OpenRakis/Spice86/pull/1427) | New PIT, PIC, OPL3, Adlib Gold, DMA, and many Sound Blaster improvements | Stefan Hueg |
 | [#1467](https://github.com/OpenRakis/Spice86/pull/1467) | CfgCpu instruction correctness fixes (ENTER, LEA, Jcc, ROR, SALC, ALU alignment with DOSBox) | Stefan Hueg |
-| [#1486](https://github.com/OpenRakis/Spice86/pull/1486) | CfgCpu AST converted to .NET Expression trees | Kevin |
 | [#1525](https://github.com/OpenRakis/Spice86/pull/1525) | Dock-based debugger window framework | Copilot |
 | [#1544](https://github.com/OpenRakis/Spice86/pull/1544) | Interrupt breakpoint IP display fix | copilot-swe-agent |
 | [#1567](https://github.com/OpenRakis/Spice86/pull/1567) | Conditional breakpoint expressions compiled from CfgCpu AST | Copilot |
@@ -399,22 +399,3 @@ The following changes in `Spice86.Core` and `Spice86.Shared` may require updates
 | 79a436b | 2025-11-02 | Maximilien Noal | fix: memory view regression ([#1465](https://github.com/OpenRakis/Spice86/pull/1465)) |
 | 78018a8 | 2025-11-01 | Maximilien Noal | Fix CS1591 warning in prerelease CI ([#1455](https://github.com/OpenRakis/Spice86/pull/1455)/[#1456](https://github.com/OpenRakis/Spice86/pull/1456)) |
 | 0be6e4e | 2025-11-01 | Maximilien Noal | PR fix: tests for PIT/PIC/NukedOPL/SB/ADG ([#1457](https://github.com/OpenRakis/Spice86/pull/1457)) |
-
-### Pre-November 2025 (included in range via long-lived branches)
-
-| Hash | Date | Author | Subject |
-|---|---|---|---|
-| f7ca244 | 2025-10-17 | Maximilien Noal | fix: A20Gate enabled/disabled switched |
-| 65e887b | 2025-10-28 | Stefan Hueg | Delegate SetIrqMask to PICs |
-| fa4340e | 2025-10-28 | Stefan Hueg | Improved PIC, InterruptShadowing for DualPic |
-| 09eec63 | 2025-10-27 | Stefan Hueg | Temporarily disable breakpoint tests |
-| a1a06e7 | 2025-10-27 | Stefan Hueg | Optimize DMA Channel Transfer |
-| ed7d710 | 2025-10-27 | Stefan Hueg | Further DMA improvements |
-| 9e9cb7b | 2025-10-26 | Stefan Hueg | CodeQL fixes |
-| 484517f | 2025-10-26 | Stefan Hueg | Further DMA improvements |
-| 65615be | 2025-10-26 | Stefan Hueg | 16-bit to 8-bit fallback, remove pending IRQ check |
-| 9943daa | 2025-10-26 | Stefan Hueg | Improve DMA reliability |
-| bb00054 | 2025-08-31 | Maximilien Noal | fix: input event handling in emulation thread |
-| ac70530 | 2025-08-30 | Maximilien Noal | refactor: keyboard/mouse interfaces |
-| 4b9b886 | 2025-08-25 | Maximilien Noal | doc: KeyboardCommands link |
-| fe91aea | 2025-08-24 | Maximilien Noal | refactor: full keyboard command enum |
