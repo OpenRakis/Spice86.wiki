@@ -21,9 +21,12 @@ Known issues:
 New games working (among a lot of others):
 
 - The Summonning
+- F-15 Strike Eagle II
 - Wizardry 7
 - Where in Space is Carmen Sandiego
 - Rules of Engagement 2
+- Lotus 3
+- Prince of Persia 2
 - and many more...
 
 ### Contributors
