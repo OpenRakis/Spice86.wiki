@@ -11,3 +11,4 @@ Available in the Debug menu (even if GDB is used), it will show this window:
 * Memory structure visualization
 * Multiple Disassembly visualization, with Step Into and Step Over
 * Memory Access/Read/Write Breakpoints and code execution Breakpoints support
+* CFGCPU graph view
