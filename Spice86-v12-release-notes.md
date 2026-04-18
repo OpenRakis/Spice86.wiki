@@ -9,19 +9,17 @@
 
 The heaviest areas of change are the CfgCpu instruction pipeline, the DOS kernel and process/memory services, the entire sound stack (Sound Blaster, OPL, Adlib Gold, PC Speaker), the timer/PIT subsystem, and the debugger UI.
 
-### Contributors (excluding Maximilien Noal)
+### Contributors
 
-| Contributor | Commits |
-|---|---|
-| **Stefan Hueg** | 46 |
-| **copilot-swe-agent[bot]** | 24 |
-| **Kevin / Kevin Ferrare** | 26 |
-| **Copilot** | 7 |
-| **LowLevelMahn** | 4 |
-| **Alberto Marnetto** | 3 |
-| **Bruno Martinez** | 1 |
-| **Karl Lenz** | 1 |
-
+| Contributor |
+|---|
+| **Kevin Ferrare** |
+| **Stefan Hueg** |
+| **LowLevelMahn** |
+| **Alberto Marnetto** |
+| **Bruno Martinez** |
+| **Karl Lenz** |
+| ** Maximilien Noal ** |
 ---
 
 ## 2. PR-Driven Changes
