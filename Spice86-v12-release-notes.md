@@ -19,7 +19,7 @@ The heaviest areas of change are the CfgCpu instruction pipeline, the DOS kernel
 | **Alberto Marnetto** |
 | **Bruno Martinez** |
 | **Karl Lenz** |
-| ** Maximilien Noal ** |
+| **Maximilien Noal** |
 ---
 
 ## 2. PR-Driven Changes
